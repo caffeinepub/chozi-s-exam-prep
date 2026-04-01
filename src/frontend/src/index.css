@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 1rem;
+    --background: 0.13 0.065 295;
+    --foreground: 0.96 0.005 285;
+    --card: 0.17 0.075 295;
+    --card-foreground: 0.96 0.005 285;
+    --popover: 0.17 0.075 295;
+    --popover-foreground: 0.96 0.005 285;
+    --primary: 0.76 0.11 72;
+    --primary-foreground: 0.13 0.065 295;
+    --secondary: 0.24 0.07 295;
+    --secondary-foreground: 0.96 0.005 285;
+    --muted: 0.22 0.07 295;
+    --muted-foreground: 0.73 0.04 295;
+    --accent: 0.76 0.11 72;
+    --accent-foreground: 0.13 0.065 295;
+    --destructive: 0.6 0.2 27;
+    --destructive-foreground: 0.96 0.005 285;
+    --border: 0.24 0.07 295;
+    --input: 0.24 0.07 295;
+    --ring: 0.76 0.11 72;
+    --chart-1: 0.76 0.11 72;
+    --chart-2: 0.73 0.17 145;
+    --chart-3: 0.78 0.12 72;
+    --chart-4: 0.73 0.04 295;
+    --chart-5: 0.6 0.18 295;
+    --sidebar: 0.17 0.075 295;
+    --sidebar-foreground: 0.96 0.005 285;
+    --sidebar-primary: 0.76 0.11 72;
+    --sidebar-primary-foreground: 0.13 0.065 295;
+    --sidebar-accent: 0.22 0.07 295;
+    --sidebar-accent-foreground: 0.96 0.005 285;
+    --sidebar-border: 0.24 0.07 295;
+    --sidebar-ring: 0.76 0.11 72;
+    /* Custom app tokens */
+    --gold: oklch(0.76 0.11 72);
+    --gold-dim: oklch(0.65 0.09 72);
+    --purple-deep: oklch(0.13 0.065 295);
+    --purple-mid: oklch(0.22 0.1 295);
+    --purple-card: oklch(0.17 0.075 295);
+    --purple-track: oklch(0.3 0.06 295);
+    --lavender: oklch(0.73 0.04 295);
+    --green-badge: oklch(0.73 0.17 145);
+    --amber-badge: oklch(0.78 0.12 72);
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(
+      160deg,
+      oklch(0.11 0.07 295) 0%,
+      oklch(0.16 0.085 295) 50%,
+      oklch(0.22 0.1 295) 100%
+    );
+    min-height: 100vh;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  .gold-text {
+    color: var(--gold);
+  }
+  .gold-border {
+    border-color: var(--gold);
+  }
+
+  @keyframes confetti-fall {
+    0% {
+      transform: translateY(-100px) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -20px;
+    animation: confetti-fall linear forwards;
+    z-index: 9999;
+    pointer-events: none;
+  }
+}
